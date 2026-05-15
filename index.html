@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>你是哪型師傅？四型速查卡</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;600;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --p-bg:#f0edf8;--p-mid:#7c6aaa;--p-dark:#3d2f72;--p-text:#2a1f52;
+  --a-bg:#e4f3ee;--a-mid:#3d8a74;--a-dark:#1a5c48;--a-text:#0f3a2e;
+  --c-bg:#fdf0e6;--c-mid:#c47a3e;--c-dark:#7a4318;--c-text:#4a2608;
+  --e-bg:#fce8e4;--e-mid:#c4604a;--e-dark:#7a2e1e;--e-text:#4a1810;
+  --ink:#1a1714;--ink-s:#4a4540;--ink-m:#8a847d;
+  --paper:#faf8f4;
+}
+html{background:#f0ede6}
+body{
+  font-family:'Noto Sans TC',sans-serif;
+  background:#f0ede6;
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;
+  padding:40px 20px 60px;
+}
+
+/* ── 整體卡片 ── */
+.card-wrap{
+  width:100%;max-width:900px;
+  background:var(--paper);
+  border-radius:24px;
+  overflow:hidden;
+  box-shadow:0 8px 60px rgba(80,60,40,.14);
+}
+
+/* ── 頂部 ── */
+.card-header{
+  background:#1a1714;
+  padding:36px 48px 32px;
+  position:relative;overflow:hidden;
+}
+.card-header::before{
+  content:'';position:absolute;
+  top:-60px;right:-40px;
+  width:280px;height:280px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.06);
+}
+.card-header::after{
+  content:'';position:absolute;
+  bottom:-80px;left:60px;
+  width:200px;height:200px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.04);
+}
+.header-eyebrow{
+  font-size:11px;letter-spacing:3px;
+  color:rgba(255,255,255,.4);
+  margin-bottom:10px;
+}
+.header-title{
+  font-family:'Noto Serif TC',serif;
+  font-size:clamp(22px,4vw,34px);
+  font-weight:300;
+  color:#fff;
+  line-height:1.3;
+  margin-bottom:8px;
+  position:relative;z-index:1;
+}
+.header-title strong{
+  font-weight:900;
+  background:linear-gradient(90deg,#c4a882,#e8d5b8);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.header-sub{
+  font-size:13px;color:rgba(255,255,255,.45);
+  line-height:1.7;max-width:560px;
+  position:relative;z-index:1;
+}
+
+/* 3個問題速測 */
+.quick-test{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:14px;
+  padding:20px 24px;
+  margin-top:24px;
+  position:relative;z-index:1;
+}
+.qt-label{
+  font-size:10px;letter-spacing:2px;
+  color:rgba(255,255,255,.35);margin-bottom:12px;
+}
+.qt-list{
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;
+}
+.qt-item{
+  background:rgba(255,255,255,.06);
+  border-radius:10px;padding:12px 14px;
+}
+.qt-q{font-size:12px;color:rgba(255,255,255,.7);line-height:1.6;margin-bottom:6px}
+.qt-hint{font-size:11px;color:rgba(255,255,255,.35);line-height:1.5}
+
+/* ── 四型區塊 ── */
+.types-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:0;
+}
+.type-block{
+  padding:32px 36px;
+  border-right:1px solid rgba(0,0,0,.06);
+  border-bottom:1px solid rgba(0,0,0,.06);
+  position:relative;overflow:hidden;
+}
+.type-block:nth-child(2n){border-right:none}
+.type-block:nth-child(3),.type-block:nth-child(4){border-bottom:none}
+
+.type-block.P{background:var(--p-bg)}
+.type-block.A{background:var(--a-bg)}
+.type-block.C{background:var(--c-bg)}
+.type-block.E{background:var(--e-bg)}
+
+.type-letter{
+  font-family:'Noto Serif TC',serif;
+  font-size:72px;font-weight:900;line-height:1;
+  opacity:.08;
+  position:absolute;right:24px;top:20px;
+  letter-spacing:-4px;
+}
+.type-block.P .type-letter{color:var(--p-dark)}
+.type-block.A .type-letter{color:var(--a-dark)}
+.type-block.C .type-letter{color:var(--c-dark)}
+.type-block.E .type-letter{color:var(--e-dark)}
+
+.type-badge{
+  display:inline-block;
+  font-size:10px;letter-spacing:2px;
+  padding:4px 12px;border-radius:20px;
+  margin-bottom:10px;font-weight:500;
+}
+.type-block.P .type-badge{background:var(--p-mid);color:#fff}
+.type-block.A .type-badge{background:var(--a-mid);color:#fff}
+.type-block.C .type-badge{background:var(--c-mid);color:#fff}
+.type-block.E .type-badge{background:var(--e-mid);color:#fff}
+
+.type-name{
+  font-family:'Noto Serif TC',serif;
+  font-size:20px;font-weight:600;
+  margin-bottom:4px;
+  position:relative;z-index:1;
+}
+.type-block.P .type-name{color:var(--p-text)}
+.type-block.A .type-name{color:var(--a-text)}
+.type-block.C .type-name{color:var(--c-text)}
+.type-block.E .type-name{color:var(--e-text)}
+
+.type-pct{font-size:11px;color:var(--ink-m);margin-bottom:16px}
+
+.type-desc{
+  font-size:12.5px;line-height:1.75;
+  color:var(--ink-s);
+  margin-bottom:18px;
+  position:relative;z-index:1;
+}
+
+/* 適合 / 不適合 */
+.match-row{display:flex;gap:10px;margin-bottom:16px}
+.match-col{flex:1}
+.match-label{
+  font-size:10px;letter-spacing:1.5px;font-weight:500;
+  margin-bottom:8px;
+}
+.type-block.P .match-label.good{color:var(--p-dark)}
+.type-block.A .match-label.good{color:var(--a-dark)}
+.type-block.C .match-label.good{color:var(--c-dark)}
+.type-block.E .match-label.good{color:var(--e-dark)}
+.match-label.bad{color:var(--ink-m)}
+
+.match-item{
+  font-size:11.5px;line-height:1.6;
+  color:var(--ink-s);
+  padding:6px 0;
+  border-bottom:1px dashed rgba(0,0,0,.08);
+  display:flex;align-items:flex-start;gap:5px;
+}
+.match-item:last-child{border-bottom:none}
+.match-dot{
+  width:5px;height:5px;border-radius:50%;
+  flex-shrink:0;margin-top:6px;
+}
+.type-block.P .match-dot.good{background:var(--p-mid)}
+.type-block.A .match-dot.good{background:var(--a-mid)}
+.type-block.C .match-dot.good{background:var(--c-mid)}
+.type-block.E .match-dot.good{background:var(--e-mid)}
+.match-dot.bad{background:#ccc}
+
+/* 最常犯的錯 */
+.mistake-box{
+  border-radius:10px;
+  padding:12px 14px;
+  margin-bottom:10px;
+  position:relative;z-index:1;
+}
+.type-block.P .mistake-box{background:rgba(124,106,170,.1);border-left:3px solid var(--p-mid)}
+.type-block.A .mistake-box{background:rgba(61,138,116,.1);border-left:3px solid var(--a-mid)}
+.type-block.C .mistake-box{background:rgba(196,122,62,.1);border-left:3px solid var(--c-mid)}
+.type-block.E .mistake-box{background:rgba(196,96,74,.1);border-left:3px solid var(--e-mid)}
+
+.mistake-label{
+  font-size:10px;letter-spacing:1.5px;
+  color:var(--ink-m);margin-bottom:4px;
+}
+.mistake-text{
+  font-size:12px;line-height:1.65;color:var(--ink-s);
+}
+
+/* 修正方向 */
+.fix-box{
+  border-radius:10px;
+  padding:12px 14px;
+  background:rgba(255,255,255,.6);
+  position:relative;z-index:1;
+}
+.fix-label{font-size:10px;letter-spacing:1.5px;color:var(--ink-m);margin-bottom:4px}
+.fix-text{font-size:12px;line-height:1.65;color:var(--ink-s)}
+
+/* ── 底部 ── */
+.card-footer{
+  background:#1a1714;
+  padding:28px 48px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:16px;
+}
+.footer-tip{
+  font-family:'Noto Serif TC',serif;
+  font-size:13px;color:rgba(255,255,255,.5);
+  line-height:1.7;max-width:500px;
+}
+.footer-tip strong{color:rgba(255,255,255,.85);font-weight:400}
+.footer-tag{
+  font-size:11px;letter-spacing:1.5px;
+  color:rgba(255,255,255,.25);
+  flex-shrink:0;
+}
+
+/* 列印按鈕（不列印）*/
+.print-btn{
+  display:block;
+  margin:24px auto 0;
+  background:#1a1714;color:#fff;
+  border:none;border-radius:12px;
+  padding:12px 28px;font-size:13px;
+  font-family:'Noto Sans TC',sans-serif;
+  cursor:pointer;letter-spacing:.5px;
+  transition:background .15s;
+}
+.print-btn:hover{background:#3a3530}
+@media print{.print-btn{display:none}body{background:white;padding:0}
+  .card-wrap{box-shadow:none;border-radius:0}}
+
+@media(max-width:640px){
+  .card-header{padding:28px 24px 24px}
+  .qt-list{grid-template-columns:1fr}
+  .types-grid{grid-template-columns:1fr}
+  .type-block:nth-child(2n){border-right:none}
+  .type-block{border-right:none!important}
+  .type-block:last-child{border-bottom:none}
+  .type-block:nth-child(3){border-bottom:1px solid rgba(0,0,0,.06)!important}
+  .card-footer{padding:24px}
+  .match-row{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<div class="card-wrap">
+
+  <!-- 頂部標題 -->
+  <div class="card-header">
+    <p class="header-eyebrow">PROVIDER TYPE GUIDE · 技術提供者速查卡</p>
+    <h1 class="header-title">你是哪型師傅？<br><strong>4 種類型，找到天生的你</strong></h1>
+    <p class="header-sub">每種師傅都有天生最適合服務的客群——不是靠努力改變自己，而是找到和你頻率一致的人。</p>
+
+    <div class="quick-test">
+      <p class="qt-label">3 個問題快速自我判斷</p>
+      <div class="qt-list">
+        <div class="qt-item">
+          <p class="qt-q">做完一天服務，你最需要什麼？</p>
+          <p class="qt-hint">充實感 → P型｜成就感 → A型<br>獨處靜下來 → C或E型</p>
+        </div>
+        <div class="qt-item">
+          <p class="qt-q">你最在意的服務核心是什麼？</p>
+          <p class="qt-hint">客人感受到被照顧 → P型<br>身體有確實改善 → A型<br>整體氛圍質感 → C型<br>當下感知調整 → E型</p>
+        </div>
+        <div class="qt-item">
+          <p class="qt-q">客人沒反應時，你的第一反應？</p>
+          <p class="qt-hint">自我懷疑 → P型<br>分析原因 → A型<br>覺得氣氛被破壞 → C型<br>沒有共鳴、做不下去 → E型</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 四型格 -->
+  <div class="types-grid">
+
+    <!-- P 型 -->
+    <div class="type-block P">
+      <div class="type-letter">P</div>
+      <div class="type-badge">P 型</div>
+      <div class="type-name">陪伴型連結師</div>
+      <div class="type-pct">佔從業者約 30%</div>
+      <p class="type-desc">你讓客人感到「被看見」。善於製造安全感與情感連結，客人不只放鬆身體，也放鬆了心。高壓族群、情緒敏感的人天生被你吸引。</p>
+
+      <div class="match-row">
+        <div class="match-col">
+          <p class="match-label good">✦ 天生適合</p>
+          <div class="match-item"><span class="match-dot good"></span><span>需要被好好照顧的高壓族</span></div>
+          <div class="match-item"><span class="match-dot good"></span><span>願意完全信任、放手的客人</span></div>
+          <div class="match-item"><span class="match-dot good"></span><span>情感細膩、重視連結感的人</span></div>
+        </div>
+        <div class="match-col">
+          <p class="match-label bad">✕ 耗能客群</p>
+          <div class="match-item"><span class="match-dot bad"></span><span>冷漠無反應、木頭型客人</span></div>
+          <div class="match-item"><span class="match-dot bad"></span><span>習慣情緒勒索的客人</span></div>
+          <div class="match-item"><span class="match-dot bad"></span><span>只看數據結果的理性派</span></div>
+        </div>
+      </div>
+
+      <div class="mistake-box">
+        <p class="mistake-label">⚠ 最常犯的錯誤</p>
+        <p class="mistake-text">把「客人喜歡」當成「客人需要」——一直妥協客人要求，最後模糊了自己的邊界，情緒耗盡卻不知道從哪裡開始出問題。</p>
+      </div>
+      <div class="fix-box">
+        <p class="fix-label">→ 修正方向</p>
+        <p class="fix-text">學會在服務前就設定清楚框架。你不需要變得冷漠，只需要讓邊界成為你照顧自己的方式。</p>
+      </div>
+    </div>
+
+    <!-- A 型 -->
+    <div class="type-block A">
+      <div class="type-letter">A</div>
+      <div class="type-badge">A 型</div>
+      <div class="type-name">療效型專家師</div>
+      <div class="type-pct">佔從業者約 25%</div>
+      <p class="type-desc">你最在意「結果」。客人的痠痛消了、睡眠改善了、身體有確實變化——這才是你定義成功的標準。理性、有目標的客人最適合你。</p>
+
+      <div class="match-row">
+        <div class="match-col">
+          <p class="match-label good">✦ 天生適合</p>
+          <div class="match-item"><span class="match-dot good"></span><span>有明確療效目標的客人</span></div>
+          <div class="match-item"><span class="match-dot good"></span><span>願意信任專業、不多干涉的人</span></div>
+          <div class="match-item"><span class="match-dot good"></span><span>重視效果、願意長期配合的客人</span></div>
+        </div>
+        <div class="match-col">
+          <p class="match-label bad">✕ 耗能客群</p>
+          <div class="match-item"><span class="match-dot bad"></span><span>質疑你判斷、一直反駁的客人</span></div>
+          <div class="match-item"><span class="match-dot bad"></span><span>需要大量情感安撫的人</span></div>
+          <div class="match-item"><span class="match-dot bad"></span><span>重感受多於重效果的客人</span></div>
+        </div>
+      </div>
+
+      <div class="mistake-box">
+        <p class="mistake-label">⚠ 最常犯的錯誤</p>
+        <p class="mistake-text">只顧解決問題，忘記客人也是需要「被感受到」的人。有時候一句解釋都省略了，客人雖然身體改善，卻還是覺得哪裡不對。</p>
+      </div>
+      <div class="fix-box">
+        <p class="fix-label">→ 修正方向</p>
+        <p class="fix-text">把你的判斷邏輯說出來。「我感覺這裡…」比沉默進行更有說服力，也讓客人感覺被納入，而不是被處理。</p>
+      </div>
+    </div>
+
+    <!-- C 型 -->
+    <div class="type-block C">
+      <div class="type-letter">C</div>
+      <div class="type-badge">C 型</div>
+      <div class="type-name">儀式型美學師</div>
+      <div class="type-pct">佔從業者約 20%</div>
+      <p class="type-desc">你在設計一段體驗，不只是做手法。香氛、節奏、流程的完整性都是你的作品一部分。有品味、重感受的沉默型客人最懂你。</p>
+
+      <div class="match-row">
+        <div class="match-col">
+          <p class="match-label good">✦ 天生適合</p>
+          <div class="match-item"><span class="match-dot good"></span><span>重視整體氛圍與品質的客人</span></div>
+          <div class="match-item"><span class="match-dot good"></span><span>不多話、懂得欣賞細節的人</span></div>
+          <div class="match-item"><span class="match-dot good"></span><span>願意為高品質體驗付費的人</span></div>
+        </div>
+        <div class="match-col">
+          <p class="match-label bad">✕ 耗能客群</p>
+          <div class="match-item"><span class="match-dot bad"></span><span>一直說話、打亂你節奏的客人</span></div>
+          <div class="match-item"><span class="match-dot bad"></span><span>習慣遲到或不遵守流程的人</span></div>
+          <div class="match-item"><span class="match-dot bad"></span><span>對美感無感、只看 CP 值的客人</span></div>
+        </div>
+      </div>
+
+      <div class="mistake-box">
+        <p class="mistake-label">⚠ 最常犯的錯誤</p>
+        <p class="mistake-text">對「不對頻」的客人感到憤怒，卻沒有在接單前就做過濾。你的服務是精品，不是所有人都準備好接收它。</p>
+      </div>
+      <div class="fix-box">
+        <p class="fix-label">→ 修正方向</p>
+        <p class="fix-text">把你的服務風格明確說出來。讓對的人主動靠近，讓不對的人在預約前就知道「這可能不適合我」。</p>
+      </div>
+    </div>
+
+    <!-- E 型 -->
+    <div class="type-block E">
+      <div class="type-letter">E</div>
+      <div class="type-badge">E 型</div>
+      <div class="type-name">直覺型自由師</div>
+      <div class="type-pct">佔從業者約 25%</div>
+      <p class="type-desc">你靠感知運作。每次服務都是當下的即興回應，不被 SOP 框住。你的服務是獨一無二的，但需要願意完全信任你的客人才能全開。</p>
+
+      <div class="match-row">
+        <div class="match-col">
+          <p class="match-label good">✦ 天生適合</p>
+          <div class="match-item"><span class="match-dot good"></span><span>願意完全交給你主導的客人</span></div>
+          <div class="match-item"><span class="match-dot good"></span><span>不需要解釋、直接感受的人</span></div>
+          <div class="match-item"><span class="match-dot good"></span><span>重視當下體驗多於固定流程的人</span></div>
+        </div>
+        <div class="match-col">
+          <p class="match-label bad">✕ 耗能客群</p>
+          <div class="match-item"><span class="match-dot bad"></span><span>需要固定 SOP、愛對照的客人</span></div>
+          <div class="match-item"><span class="match-dot bad"></span><span>主導欲強、一直下指令的人</span></div>
+          <div class="match-item"><span class="match-dot bad"></span><span>完全無反應、無法給你共鳴的人</span></div>
+        </div>
+      </div>
+
+      <div class="mistake-box">
+        <p class="mistake-label">⚠ 最常犯的錯誤</p>
+        <p class="mistake-text">說「我根據感覺調整」，卻沒有把感覺背後的依據說出來。新客聽到這句話，不是感到驚艷，而是感到不安。</p>
+      </div>
+      <div class="fix-box">
+        <p class="fix-label">→ 修正方向</p>
+        <p class="fix-text">把直覺翻譯成語言。「我感覺到你今天的身體…」讓客人看見你的感知，而不是只相信一個抽象的「感覺」。</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 底部 -->
+  <div class="card-footer">
+    <p class="footer-tip">
+      <strong>不確定自己是哪型？</strong><br>
+      做完完整問卷，你會得到詳細的類型分析、客群配對評分，還有具體的溝通話術建議。
+    </p>
+    <p class="footer-tag">按摩師 × 客戶配對系統</p>
+  </div>
+
+</div>
+
+<button class="print-btn" onclick="window.print()">⬇ 列印 / 儲存為 PDF</button>
+
+</body>
+</html>
